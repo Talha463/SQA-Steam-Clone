@@ -24,13 +24,13 @@ def make_inputs(tmp_path):
 
 
 class TestMain:
-    def test_MN01_wrong_number_of_arguments_prints_usage(self, capsys):
-        """ID MN-01: 3 arguments -> usage printed, return 1."""
+    def test_wrong_number_of_arguments_prints_usage(self, capsys):
+        """3 arguments -> usage printed, return 1."""
         assert back_end_main.main(["a", "b", "c"]) == 1
         assert "How to run" in capsys.readouterr().out
 
-    def test_MN02_valid_run_writes_three_output_files(self, tmp_path):
-        """ID MN-02: 7 valid file names -> return 0 and the three new files hold the results."""
+    def test_valid_run_writes_three_output_files(self, tmp_path):
+        """7 valid file names -> return 0 and the three new files hold the results."""
         merged, accounts, games, collection = make_inputs(tmp_path)
         outputs = [str(tmp_path / n) for n in ("new_a.txt", "new_g.txt", "new_c.txt")]
         assert back_end_main.main([merged, accounts, games, collection] + outputs) == 0
@@ -41,8 +41,8 @@ class TestMain:
         assert new_games[0] == listing_line("Halo", "Bob", 500)
         assert new_collection[0] == collection_line("Halo", "Alice")
 
-    def test_MN03_missing_old_accounts_file(self, tmp_path, capsys):
-        """ID MN-03: return 2, 'ERROR: Fatal' printed, no output files written."""
+    def test_missing_old_accounts_file(self, tmp_path, capsys):
+        """Return 2, 'ERROR: Fatal' printed, no output files written."""
         merged, accounts, games, collection = make_inputs(tmp_path)
         outputs = [str(tmp_path / n) for n in ("new_a.txt", "new_g.txt", "new_c.txt")]
         result = back_end_main.main([merged, str(tmp_path / "missing.txt"), games, collection] + outputs)
@@ -50,8 +50,8 @@ class TestMain:
         assert capsys.readouterr().out.startswith("ERROR: Fatal:")
         assert not any(os.path.exists(p) for p in outputs)
 
-    def test_MN04_missing_merged_transaction_file(self, tmp_path, capsys):
-        """ID MN-04: return 2 with a fatal error message."""
+    def test_missing_merged_transaction_file(self, tmp_path, capsys):
+        """Return 2 with a fatal error message."""
         merged, accounts, games, collection = make_inputs(tmp_path)
         outputs = [str(tmp_path / n) for n in ("new_a.txt", "new_g.txt", "new_c.txt")]
         result = back_end_main.main([str(tmp_path / "missing_merged.txt"), accounts, games, collection] + outputs)

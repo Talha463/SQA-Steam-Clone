@@ -7,14 +7,12 @@ from error_log import ErrorLog, FatalError
 
 
 class TestErrorLog:
-    def test_ELCF01_constraint_failure_printed_to_stdout(self, capsys):
-        """ID ELCF01"""
+    def test_constraint_failure_printed_to_stdout(self, capsys):
         ErrorLog().log_constraint_failure("Duplicate user", "user 'X' already exists", "01 X FS 0.00")
         out = capsys.readouterr().out
         assert out == "ERROR: Duplicate user: user 'X' already exists [transaction: 01 X FS 0.00]\n"
 
-    def test_ELLF01_fatal_printed_to_stderr(self, capsys):
-        """ID ELLF01"""
+    def test_fatal_printed_to_stderr(self, capsys):
         ErrorLog().log_fatal("Fatal", "cannot read file", "a.txt")
         captured = capsys.readouterr()
         assert captured.err == "ERROR: Fatal: cannot read file [file: a.txt]\n"
@@ -22,8 +20,7 @@ class TestErrorLog:
 
 
 class TestFatalError:
-    def test_ELFE01_can_be_raised_and_keeps_message(self):
-        """ID ELFE01"""
+    def test_can_be_raised_and_keeps_message(self):
         with pytest.raises(Exception) as caught:
             raise FatalError("msg")
         assert isinstance(caught.value, FatalError)
