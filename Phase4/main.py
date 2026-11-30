@@ -1,19 +1,15 @@
 """
 main.py - Back End (overnight batch processor) for the game distribution service.
-
 Intention:
     Reads the previous day's master files and the merged daily transaction file, applies
     every transaction, and writes the master files used by tomorrow's Front End runs.
     Failed business constraints are printed to the terminal as 'ERROR: <msg>'.
-
 Input files:
     merged transaction file, old accounts file, old available games file, old games collection file
 Output files:
     new accounts file, new available games file, new games collection file
-
 How to run (from this folder):
-    python main.py <merged_txns> <old_accounts> <old_games> <old_collection> \
-                   <new_accounts> <new_games> <new_collection>
+    python main.py <merged_txns> <old_accounts> <old_games> <old_collection> <new_accounts> <new_games> <new_collection>
 """
 
 import sys
