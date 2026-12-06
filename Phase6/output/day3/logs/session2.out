@@ -1,0 +1,14 @@
+Steam Clone - type 'help' for a list of transactions
+Enter username:
+Login successful
+Enter buyer username:
+Enter seller username:
+Enter refund amount:
+Refund processed successfully
+Enter credit amount:
+Enter username:
+Credit added successfully
+Enter credit amount:
+Enter username:
+Error: a maximum of $1000.00 can be added to an account per session
+Logout successful

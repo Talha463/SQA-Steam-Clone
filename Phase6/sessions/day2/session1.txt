@@ -1,0 +1,5 @@
+login
+Gamer01
+addcredit
+200.00
+logout

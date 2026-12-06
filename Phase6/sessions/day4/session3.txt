@@ -1,0 +1,6 @@
+login
+BuyerOnly
+sell
+addcredit
+100.00
+logout

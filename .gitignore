@@ -14,3 +14,7 @@ Phase3/test_outputs/
 Thumbs.db
 __MACOSX/
 .vs/
+Phase6/frontend/steam_clone
+Phase6/backend/__pycache__/
+Phase6/backend/tests/__pycache__/
+Phase6/backend/.pytest_cache/

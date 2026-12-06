@@ -1,0 +1,10 @@
+01 Gamer01         FS 000000.00
+01 Studio01        SS 000000.00
+06 BuyerOnly       BS 000500.00
+00 Admin01         AA 001000.00
+03 Celeste                   SellerOnly      014.99
+03 Hollow Knight             SellerOnly      024.99
+00 SellerOnly      SS 000000.00
+04 Portal                    SellerOnly      BuyerOnly       009.99
+04 Halo                      Microsoft       BuyerOnly       019.99
+00 BuyerOnly       BS 000020.02

@@ -1,0 +1,9 @@
+login
+Username123
+buy
+Celeste
+SellerOnly
+buy
+Halo
+Microsoft
+logout

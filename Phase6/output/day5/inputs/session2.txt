@@ -1,0 +1,8 @@
+login
+Gamer01
+search
+stardew
+buy
+Forza
+Microsoft
+logout

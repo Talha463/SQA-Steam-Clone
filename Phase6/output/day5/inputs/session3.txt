@@ -1,0 +1,9 @@
+login
+Studio01
+login
+Admin01
+refund
+Gamer01
+Microsoft
+49.99
+logout

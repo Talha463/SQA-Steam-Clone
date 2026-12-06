@@ -1,0 +1,5 @@
+login
+Temp01
+addcredit
+50.00
+logout

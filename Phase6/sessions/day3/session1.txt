@@ -1,0 +1,9 @@
+login
+Gamer01
+buy
+Stardew Valley
+Studio01
+buy
+Celeste
+SellerOnly
+logout

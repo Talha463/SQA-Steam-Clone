@@ -1,0 +1,12 @@
+login
+Admin01
+create
+Gamer01
+full-standard
+create
+Studio01
+sell-standard
+addcredit
+500.00
+BuyerOnly
+logout

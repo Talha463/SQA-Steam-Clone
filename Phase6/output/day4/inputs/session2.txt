@@ -1,0 +1,9 @@
+login
+RichUser
+buy
+Forza
+Microsoft
+buy
+Stardew Valley
+Studio01
+logout
