@@ -1,0 +1,10 @@
+Steam Clone - type 'help' for a list of transactions
+Enter username:
+Error: user does not exist
+Enter username:
+Login successful
+Enter buyer username:
+Enter seller username:
+Enter refund amount:
+Refund processed successfully
+Logout successful

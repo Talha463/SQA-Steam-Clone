@@ -1,0 +1,11 @@
+login
+BuyerOnly
+buy
+Portal
+SellerOnly
+buy
+Halo
+Microsoft
+buy
+Celeste
+logout

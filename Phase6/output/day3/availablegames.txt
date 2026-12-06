@@ -1,0 +1,7 @@
+Halo                       Microsoft       019.99
+Portal                     SellerOnly      009.99
+Celeste                    SellerOnly      014.99
+Hollow Knight              SellerOnly      024.99
+Stardew Valley             Studio01        015.00
+Forza                      Microsoft       049.99
+END                       

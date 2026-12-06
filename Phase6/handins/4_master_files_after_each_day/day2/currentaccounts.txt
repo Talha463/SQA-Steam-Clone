@@ -1,0 +1,9 @@
+Admin01         AA 001000.00
+Username123     FS 000010.01
+Microsoft       SS 000019.99
+BuyerOnly       BS 000495.03
+SellerOnly      SS 000049.97
+RichUser        FS 999500.00
+Gamer01         FS 000200.00
+Studio01        SS 000000.00
+END            

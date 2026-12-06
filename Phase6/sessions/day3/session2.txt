@@ -1,0 +1,13 @@
+login
+Admin01
+refund
+Username123
+SellerOnly
+14.99
+addcredit
+1000.00
+Gamer01
+addcredit
+1.00
+Gamer01
+logout

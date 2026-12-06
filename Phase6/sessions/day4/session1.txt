@@ -1,0 +1,8 @@
+login
+Admin01
+create
+Temp01
+buy-standard
+delete
+Studio01
+logout
