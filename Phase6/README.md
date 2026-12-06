@@ -1,7 +1,18 @@
 # Phase 6 - Integrated Front End + Back End (Daily and Weekly scripts)
 
 Run every command from a terminal (Git Bash on Windows, or any Linux/macOS shell) inside
-the `Phase6` folder. Needs `g++` (C++17) and Python 3 (`python3` or `python`).
+the `Phase6` folder. Needs `g++` (C++17) and Python 3 (`python3` or `python`). Optional, for the
+Back End unit tests: `pip install pytest`.
+
+**Windows (Git Bash) setup.** If `./build.sh` prints only `Build FAILED` with no compiler error,
+the MSYS2 `g++` is crashing at startup because Git Bash finds other DLLs before MSYS2's. Put the
+MSYS2 compiler folder first on the PATH (adjust the path if MSYS2 is installed elsewhere):
+```
+export PATH="/c/msys64/ucrt64/bin:$PATH"
+```
+To keep this for every new Git Bash window, run
+`echo 'export PATH="/c/msys64/ucrt64/bin:$PATH"' >> ~/.bashrc` once, on its own line.
+Alternatively, run all commands from the MSYS2 UCRT64 terminal, which already has the correct PATH.
 
 ## Folder contents
 | Item | Purpose |
@@ -21,6 +32,7 @@ the `Phase6` folder. Needs `g++` (C++17) and Python 3 (`python3` or `python`).
 ```
 ./build.sh
 ```
+This creates `frontend/steam_clone` (`.exe` on Windows).
 
 ## 2. Run one day (Daily script)
 ```
@@ -62,6 +74,19 @@ python3 backend/main.py <merged txns> <old accounts> <old games> <old collection
 ```
 Back End unit tests: `cd backend && python3 -m pytest -q`
 
+## Front End transactions
+| Transaction | Who can use it | Notes |
+|---|---|---|
+| `login` / `logout` | Everyone | Logout writes the session's transactions and the end-of-session record |
+| `create` | Admin | Prompts for username and type (admin, full-standard, buy-standard, sell-standard) |
+| `delete` | Admin | Prompts for the username to remove |
+| `sell` | Admin, full-standard, sell-standard | Prompts for game name and price |
+| `buy` | Admin, full-standard, buy-standard | Prompts for game name and seller username |
+| `refund` | Admin | Prompts for buyer, seller and amount |
+| `addcredit` | Everyone | Admin is also asked for the target username |
+| `search` | Everyone | Case-insensitive search of games and users |
+| `help` | Everyone | Lists the transactions available to the current user |
+
 ## What the five days exercise
 | Day | Sessions |
 |---|---|
@@ -70,3 +95,10 @@ Back End unit tests: `cd backend && python3 -m pytest -q`
 | 3 | Purchases, an admin refund, the $1000 per-session credit limit, a sell-standard user trying to buy |
 | 4 | Admin creates `Temp01` and deletes `Studio01` (Stardew Valley listing removed). The Back End rejects a purchase from `Studio01` made in a later session that same day |
 | 5 | `Temp01` (created on day 4) logs in; deleted `Studio01` cannot log in; final purchase and refund |
+
+## How the Front End is tested
+The Front End has no separate unit-test suite in this phase; the pytest tests in `backend/tests/`
+cover the Python Back End only. The Front End is tested by running the five days of scripted
+sessions in `sessions/day1` to `sessions/day5` through the Daily and Weekly scripts. Each session's
+transactions go into the merged file, and the resulting master files in `output/day1` to
+`output/day5` are checked against the expected account, game and collection changes.
