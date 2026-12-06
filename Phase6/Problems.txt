@@ -1,0 +1,10 @@
+These are al problems found and fixed:
+1. Front end couldn't load the back end's available games file (26- vs 25-character game names)
+2. Games collection file had the game and owner in opposite orders in the front end and back end
+3. Back end crashed on a missing merged transaction file instead of stopping with an error
+4. Back end crashed on an unknown transaction code
+5. Back end accepted a purchase when the seller wasn't selling that game
+6. Back end silently wrote amounts too large for their field
+7. Back end read usernames starting with "END" (e.g. ENDURANCE) as the end-of-file marker
+8. Back end crashed on an output file it couldn't write
+9. Some session inputs had extra lines after an expected error, which the front end read as new commands (a fault in my test inputs, not the programs)
